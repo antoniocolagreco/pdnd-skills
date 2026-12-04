@@ -75,9 +75,18 @@ The project lives in the `pagopa` GitHub org. A repository belongs to it when it
 
 - Look for the clone in `~/Projects/<repo>`. If it is not there, ask for its path.
 - Find the remote that points to `pagopa/<repo>` with `git remote -v`. Its name can be `origin` or `github`.
-- Work in the main clone. Do not create worktrees.
-- Before switching branch, run `git status --short`. If there are changes you did not make, stop and ask.
-- At the end, go back to the branch that was checked out at the start.
+- Use a dedicated Git worktree for each implementation task. Create the ticket branch in that worktree from the correct base before editing files. For follow-up work, reuse the ticket's worktree and branch.
+- Leave the main clone's branch and local changes in place. If a workflow needs to switch branches in an existing checkout, run `git status --short` first. If there are changes you did not make, stop and ask. Restore the starting branch when done.
+
+## Delegation
+
+- Every handoff must tell the delegated session how to contact the delegating agent. Give it a working channel and the destination, such as the parent session ID when the tool supports it. If the session can only return output, make that output the reply channel and tell it to report questions or blockers there and pause. If there is no way for the session to reach the delegating agent, pause the handoff and tell Antonio.
+
+## OpenCode Handoff
+
+- When Antonio asks for OpenCode, use the requested model and pass the absolute path of the ticket's worktree, the approved scope, and the acceptance criteria. Keep review and Git operations with the main agent.
+- Record the OpenCode session ID from the first dispatch. Send revised instructions and retries to that same session with `opencode run --session <id>`. If you cannot identify or resume it, report the blocker to Antonio before starting another session.
+- Before reporting that work is underway, verify that the original session started processing the request. Review its diff when it finishes.
 
 ## Git Safety
 

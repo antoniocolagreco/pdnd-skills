@@ -6,9 +6,9 @@ Source: Manuale di Integrazione GitHub-Jira (Confluence page `1900806152`), "[DR
 
 Collect the Jira key, a short English description, the change type, and the affected packages. Ask for everything missing in one question. Read the Fix Version from the ticket: never ask for it and never choose it (see "Fix Version And Release Label").
 
-If the task involves a commit, push, or PR:
+If the task involves a commit, push, or PR, fetch the remote refs and use the updated base for a new worktree. Leave the main clone's checkout alone. For an existing task branch:
 
-1. Run `git fetch` and `git status -sb`.
+1. Run `git status -sb` in the task's checkout.
 2. Behind upstream with a clean tree: `git pull --ff-only`.
 3. Behind with local changes, or diverged: stop and ask. Never merge, rebase, or force-push on your own.
 
@@ -109,6 +109,8 @@ What goes in each section:
 - **Key Changes:** one bullet per change, in plain words at a conceptual level: what now behaves differently and for whom (endpoint or flow, before and after). Do not list files or functions; name an endpoint, field, or error only when it makes the change clear. Only real code changes: no rebase or verification notes. This is the only section with detail. Example: "Interface upload (BFF, M2M Gateway): when the WSDL has no server address, the response is now 400 with the specific error instead of 500."
 - **Traceability Checklist:** verbatim. Tick what is true. Do not add, remove, or annotate items.
 - Nothing outside these sections.
+
+For new API endpoints, list the HTTP method, path, API version, and why each endpoint is needed in **Key Changes**. Give fixes to existing endpoints their own bullets. Update the description when the scope changes.
 
 Everything on GitHub is in English, even when the ticket and the chat are in Italian.
 

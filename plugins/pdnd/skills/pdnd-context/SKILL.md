@@ -43,6 +43,8 @@ The reader must understand the text at the first read, without effort.
 
 ## Code Rules
 
+- For an M2M change, check the API version before defining scope. Follow "M2M API Version" in `references/change-surfaces.md`.
+- For an implementation task, use the ticket's dedicated worktree. If Antonio asks for OpenCode, follow "OpenCode Handoff" in `references/workflows.md`.
 - Run `git branch --show-current` and `git status` before starting and before every commit. The user switches branches outside this session, and stacked PRs give the same file different content. If the code does not match the expected branch, stop and report it.
 - Search `commons`, `models`, `commons-test`, and `readmodel` before writing a helper, schema, type, mock, or error. Reuse what exists.
 - If a sibling method already calls a validator or throws an error for the same check, call the same one. Never write a parallel version, not even inside the same file. Example: `createCertifiedDiscreteAttribute` must call `validateAttributeSeedFields`, which throws `hyperlinkDetectionError`, like the other create methods.

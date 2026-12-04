@@ -19,10 +19,10 @@ Paths below are relative to the folder that contains this `SKILL.md`. Paths that
 2. Read the ticket and its linked pages with `references/atlassian-context.md`. The ticket defines the scope: do only what it says.
 3. Decide whether the ticket is ready (`references/jira-tickets.md`, "Reviewing A Ticket"). If not ready, stop and ask with the blockers and the proposed answers. Propose moving the ticket to `💾 Blocked` and contacting the requester (`references/jira-status.md`).
 4. Find the repository and the packages that own the change (`references/package-map.md`). Find the change type and the branch origin (`references/git-github.md`).
-5. In the local clone, follow "Before Starting" in `references/git-github.md`, then create the branch `<prefix>/<KEY>_<short-kebab-description>` from the origin.
+5. Follow "Before Starting" in `references/git-github.md`, then create or reuse the dedicated worktree and branch `<prefix>/<KEY>_<short-kebab-description>` from the correct base (`references/workflows.md`).
 6. Move the ticket to `💾 In progress` and assign it to the user if it has no assignee (`references/jira-status.md`, "Moving A Ticket").
 7. For a bug, reproduce it first (`references/debugging.md`). The regression test must fail before the fix.
-8. Implement with the guide of the package type and the closest sibling code. Write the tests (`references/testing.md`).
+8. Implement with the guide of the package type and the closest sibling code. For a requested OpenCode handoff, follow "OpenCode Handoff" in `references/workflows.md`. Write the tests (`references/testing.md`).
 9. Run the verification, plus `pnpm knip` if exports or dependencies changed and `lint:openapi` if OpenAPI changed.
 10. Check "Before Saying Done" in `../pdnd-context/SKILL.md`.
 11. When the work is finished, commit, push, and open the PR as a draft (`references/git-github.md`): title, template, labels. Add the release label only if the ticket already has a Fix Version. Never set the Fix Version ("Fix Version And Release Label").

@@ -32,9 +32,13 @@ The `.yml` is the source of truth. If a response field or the set of errors of a
 5. Forward backend errors with `emptyErrorMapper`.
 6. Test the shape, the enrichment, and backend errors.
 
+## M2M API Version
+
+Check the API version before defining the scope or delegating the work. [M2M V2 is deprecated](https://www.interop.pagopa.it/news/api-v3). Use V3 for new endpoints and bug fixes. Leave V2 code, OpenAPI, Bruno requests, tests, and deployment settings unchanged unless Antonio explicitly authorizes a V2 change. If a ticket includes V2 and Antonio has not authorized it, ask before changing V2.
+
 ## New M2M Endpoint
 
-1. Read `references/security.md`. The ticket says which gateway changes, `m2m-gateway` or `m2m-gateway-v3`. If it does not, ask.
+1. Read `references/security.md` and apply the M2M API version rule above.
 2. Update the gateway `.yml` by adding, not breaking, and regenerate.
 3. Add converter, service with polling for writes, and router.
 4. If event visibility changes, update `m2m-event-dispatcher`, `m2m-event-db-models`, and `m2m-event-manager`.
