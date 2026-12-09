@@ -1,6 +1,6 @@
 {
   "name": "pdnd",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "PDND Interoperability: project context and workflows (work a ticket, align Jira, sync and merge PRs)",
   "author": { "name": "Antonio Colagreco" }
 }

@@ -98,7 +98,7 @@ Read only the files for your task.
 - Start from a Jira key, SRS, or Confluence page: `references/atlassian-context.md`.
 - Write a Jira ticket: `references/jira-tickets.md`.
 - Jira statuses, or align ticket statuses with their PRs: `references/jira-status.md`.
-- Run a workflow (`pdnd-work`, `pdnd-align`, `pdnd-sync`, `pdnd-merge`, `pdnd-status`), check dependencies, find the user's PRs across repositories: `references/workflows.md`.
+- Run a workflow (`pdnd-work`, `pdnd-align`, `pdnd-sync`, `pdnd-resolve-conflicts`, `pdnd-merge`, `pdnd-status`), check dependencies, find the user's PRs across repositories: `references/workflows.md`.
 - Branch, commit, PR, labels, release, hotfix, align: `references/git-github.md`.
 
 ## Commands

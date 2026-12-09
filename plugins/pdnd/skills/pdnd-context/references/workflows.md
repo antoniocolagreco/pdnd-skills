@@ -1,6 +1,6 @@
 # Workflows
 
-Shared rules for the workflow skills `pdnd-work`, `pdnd-align`, `pdnd-sync`, `pdnd-merge`, and `pdnd-status` (read-only). Read this file before starting any of them.
+Shared rules for the workflow skills `pdnd-work`, `pdnd-align`, `pdnd-sync`, `pdnd-resolve-conflicts`, `pdnd-merge`, and `pdnd-status` (read-only). Read this file before starting any of them.
 
 ## Preflight
 
@@ -97,7 +97,7 @@ The project lives in the `pagopa` GitHub org. A repository belongs to it when it
 
 ## Verification
 
-`pdnd-sync` and `pdnd-merge` skip local verification: the CI checks every pushed PR. The rules below apply to `pdnd-work`.
+`pdnd-sync`, `pdnd-resolve-conflicts`, and `pdnd-merge` skip local verification: the CI checks every pushed PR. The rules below apply to `pdnd-work`.
 
 - Build the shared packages you changed (`pnpm build --filter <package>`), then trust `npx tsc -p tsconfig.check.json` in each changed package, not the editor.
 - If the lockfile or a `package.json` changed, run `pnpm install --frozen-lockfile --offline`.
